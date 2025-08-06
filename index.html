@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="ta">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>கோவில் நன்கொடை ரசீது</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Tiro+Tamil:ital@0;1&family=Catamaran:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --primary-color: #800000; /* Maroon */
+        --secondary-color: #d4af37; /* Gold */
+        --background-color: #fff8e1; /* Cream */
+        --text-color: #333333;
+        --border-color: #e0e0e0;
+      }
+
+      body {
+        font-family: "Catamaran", sans-serif;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background-color: #eceff1; /* Light grey background */
+        padding: 40px;
+        min-height: 100vh;
+      }
+
+      .receipt-container {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 30px;
+      }
+
+      #ebill {
+        border: 1px solid var(--border-color);
+        padding: 30px;
+        width: 650px;
+        background-color: var(--background-color);
+        background-image: url("https://www.transparenttextures.com/patterns/clean-textile.png"); /* Subtle texture */
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+        border-radius: 8px;
+        position: relative;
+        overflow: hidden; /* For pseudo elements */
+      }
+
+      /* Decorative border */
+      #ebill::before {
+        content: "";
+        position: absolute;
+        top: 15px;
+        left: 15px;
+        right: 15px;
+        bottom: 15px;
+        border: 2px solid var(--secondary-color);
+        border-radius: 4px;
+        pointer-events: none; /* Make it unclickable */
+      }
+
+      /* --- Header Section --- */
+      .receipt-header {
+        text-align: center;
+        padding-bottom: 20px;
+        border-bottom: 2px dashed var(--secondary-color);
+        margin-bottom: 25px;
+      }
+
+      .header-flex {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 15px;
+        margin-bottom: 10px;
+      }
+
+      .header-flex img {
+        width: 65px;
+        height: auto;
+      }
+
+      .receipt-header h3 {
+        margin: 0;
+        color: var(--primary-color);
+        font-size: 28px;
+        font-family: "Tiro Tamil", serif;
+      }
+
+      .receipt-header h5 {
+        margin: 8px 0;
+        font-size: 16px;
+        color: var(--text-color);
+        line-height: 1.5;
+      }
+
+      .receipt-title {
+        margin: 15px 0 0;
+        font-size: 18px;
+        font-weight: bold;
+        color: var(--primary-color);
+        background-color: #fdf5e6; /* Light Gold */
+        border: 1px solid var(--secondary-color);
+        display: inline-block;
+        padding: 5px 15px;
+        border-radius: 20px;
+      }
+
+      .bill-info {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 20px;
+        font-weight: bold;
+      }
+
+      /* --- Body Section (Form) --- */
+      .receipt-body {
+        padding: 0 10px;
+      }
+
+      .form-group {
+        display: flex;
+        align-items: baseline;
+        margin-bottom: 20px;
+        font-size: 17px;
+      }
+
+      .form-group label {
+        font-weight: bold;
+        color: var(--primary-color);
+        flex-basis: 150px;
+        flex-shrink: 0;
+      }
+
+      .form-group input {
+        flex-grow: 1;
+        padding: 8px 5px;
+        border: none;
+        border-bottom: 1.5px dotted #999;
+        background-color: transparent;
+        font-family: "Catamaran", sans-serif;
+        font-size: 17px;
+        color: var(--text-color);
+      }
+
+      .form-group input:focus {
+        outline: none;
+        border-bottom: 1.5px solid var(--primary-color);
+      }
+
+      .amount-words {
+        font-size: 15px;
+        color: #555;
+        padding-left: 150px;
+        min-height: 22px;
+        font-style: italic;
+      }
+
+      /* --- Footer Section --- */
+      .receipt-footer {
+        margin-top: 40px;
+        padding-right: 15px;
+        text-align: right;
+      }
+
+      #signature-image {
+        width: 150px;
+        margin-bottom: -15px; /* Pull the text closer */
+      }
+
+      .signature-text {
+        margin: 0;
+        padding-top: 10px;
+        font-weight: bold;
+        color: var(--text-color);
+      }
+
+      /* --- Download Button --- */
+      #downloadBtn {
+        margin-top: 20px;
+        padding: 12px 30px;
+        background: linear-gradient(45deg, #4caf50, #2e7d32);
+        color: white;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        font-size: 18px;
+        font-family: "Catamaran", sans-serif;
+        font-weight: bold;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        transition: transform 0.2s, box-shadow 0.2s;
+      }
+
+      #downloadBtn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="receipt-container">
+      <div id="ebill">
+        <div class="receipt-header">
+          <p>அருள்மிகு ஸ்ரீ முனீஸ்வரர் துணை</p>
+          <div class="header-flex">
+            <img src="logo.png" alt="Vinayagar Logo" />
+            <h3>அருள்மிகு ஸ்ரீ வில்வ விநாயகர்</h3>
+          </div>
+          <h5>அரக்கோணம் அடுத்த அம்மனூர், ஆண்டரசன்பேட்டை</h5>
+          <p class="receipt-title">நன்கொடை ரசீது</p>
+        </div>
+
+        <div class="bill-info">
+          <span id="bill-number-display">ரசீது எண்: </span>
+          <span id="date-display">தேதி: </span>
+        </div>
+
+        <div class="receipt-body">
+          <div class="form-group">
+            <label for="name">பெயர்:</label>
+            <input type="text" id="name" placeholder="பெயரை உள்ளிடவும்" />
+          </div>
+
+          <div class="form-group">
+            <label for="amount">தொகை:</label>
+            <input type="number" id="amount" placeholder="தொகையை உள்ளிடவும்" />
+          </div>
+          <div class="amount-words" id="amountInWords"></div>
+
+          <div class="form-group">
+            <label for="collector">வசூல் செய்தவர்:</label>
+            <input
+              type="text"
+              id="collector"
+              placeholder="வசூல் செய்தவர் பெயர்"
+            />
+          </div>
+        </div>
+      </div>
+
+      <button id="downloadBtn">படமாக பதிவிறக்கவும்</button>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script>
+      // Self-invoking function to initialize the receipt
+      (function initializeReceipt() {
+        // --- 1. Bill Number Generation ---
+        if (!sessionStorage.getItem("billCounter")) {
+          sessionStorage.setItem("billCounter", 201);
+        } else {
+          let nextBill = parseInt(sessionStorage.getItem("billCounter")) + 1;
+          sessionStorage.setItem("billCounter", nextBill);
+        }
+        document.getElementById("bill-number-display").textContent +=
+          sessionStorage.getItem("billCounter");
+
+        // --- 2. Set Current Date ---
+        const today = new Date();
+        const options = { year: "numeric", month: "2-digit", day: "2-digit" };
+        document.getElementById("date-display").textContent +=
+          today.toLocaleDateString("ta-IN", options);
+      })();
+
+      // --- 3. Number to Tamil Words Conversion ---
+      const amountInput = document.getElementById("amount");
+      const amountInWordsDiv = document.getElementById("amountInWords");
+
+      amountInput.addEventListener("input", function () {
+        const amount = this.value;
+        if (amount && amount > 0) {
+          amountInWordsDiv.textContent = `(ரூபாய் ${numberToWordsTamil(
+            parseInt(amount)
+          )} மட்டும்)`;
+        } else {
+          amountInWordsDiv.textContent = "";
+        }
+      });
+
+      function numberToWordsTamil(number) {
+        if (number === 0) return "பூஜ்ஜியம்";
+        const ones = [
+          "",
+          "ஒன்று",
+          "இரண்டு",
+          "மூன்று",
+          "நான்கு",
+          "ஐந்து",
+          "ஆறு",
+          "ஏழு",
+          "எட்டு",
+          "ஒன்பது",
+        ];
+        const teens = [
+          "பத்து",
+          "பதினொன்று",
+          "பன்னிரண்டு",
+          "பதிமூன்று",
+          "பதினான்கு",
+          "பதினைந்து",
+          "பதினாறு",
+          "பதினேழு",
+          "பதினெட்டு",
+          "பத்தொன்பது",
+        ];
+        const tens = [
+          "",
+          "",
+          "இருபது",
+          "முப்பது",
+          "நாற்பது",
+          "ஐம்பது",
+          "அறுபது",
+          "எழுபது",
+          "எண்பது",
+          "தொண்ணூறு",
+        ];
+
+        const process = (n) => {
+          if (n < 10) return ones[n];
+          if (n < 20) return teens[n - 10];
+          if (n < 100)
+            return (
+              tens[Math.floor(n / 10)] + (n % 10 > 0 ? " " + ones[n % 10] : "")
+            );
+          if (n < 1000)
+            return (
+              ones[Math.floor(n / 100)] +
+              " நூ" +
+              (n % 100 > 0 ? "ற்றி " + process(n % 100) : "று")
+            );
+          if (n < 100000)
+            return (
+              (n / 1000 < 2 ? "" : process(Math.floor(n / 1000))) +
+              " ஆயிரம்" +
+              (n % 1000 > 0 ? " " + process(n % 1000) : "")
+            );
+          if (n < 10000000)
+            return (
+              (n / 100000 < 2 ? "" : process(Math.floor(n / 100000))) +
+              " லட்சம்" +
+              (n % 100000 > 0 ? " " + process(n % 100000) : "")
+            );
+          return "அதிக மதிப்பு";
+        };
+
+        return process(number).trim();
+      }
+
+      // --- 4. Download as Image ---
+      document
+        .getElementById("downloadBtn")
+        .addEventListener("click", function () {
+          const billNumber = sessionStorage.getItem("billCounter");
+          // Temporarily hide the button itself during capture
+          document.getElementById("downloadBtn").style.display = "none";
+
+          html2canvas(document.getElementById("ebill"), {
+            scale: 2, // Increase scale for better image quality
+            useCORS: true, // Important for external images
+          }).then(function (canvas) {
+            var link = document.createElement("a");
+            link.download = `receipt-${billNumber}.png`;
+            link.href = canvas.toDataURL("image/png");
+            link.click();
+            // Show the button again after capture
+            document.getElementById("downloadBtn").style.display = "block";
+          });
+        });
+    </script>
+  </body>
+</html>
